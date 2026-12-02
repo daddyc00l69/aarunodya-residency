@@ -4,6 +4,9 @@ import { getCurrentAdminSession } from '@/lib/auth/session';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { AdminMobileBottomNav } from '@/components/admin/AdminMobileBottomNav';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminDashboardLayout({
   children
 }: {

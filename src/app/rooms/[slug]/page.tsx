@@ -58,7 +58,7 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
         <section className={`grid grid-cols-1 ${room.images.length > 1 ? 'md:grid-cols-12' : ''} gap-4 rounded-3xl overflow-hidden`}>
           <div className={`${room.images.length > 1 ? 'md:col-span-8' : 'w-full'} h-[300px] sm:h-[420px] md:h-[480px] relative rounded-2xl overflow-hidden shadow-sm bg-stone-100`}>
             <img
-              src={room.images[0]?.url || 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'}
+              src={room.images[0]?.url || '/images/rooms/deluxe-ac/deluxe-ac-room-king-bed-balcony.png'}
               alt={room.images[0]?.alt || room.name}
               className="w-full h-full object-cover"
               loading="eager"

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getDb } from '@/lib/db';
 import { razorpayService } from '@/lib/services/razorpay';
 import { resendService } from '@/lib/services/resend';
+import { whatsAppService } from '@/lib/services/whatsapp-baileys';
 import { signPayload, verifyPayload } from '@/lib/utils/tokens';
 
 const VerifySchema = z.object({
@@ -97,6 +98,19 @@ export async function POST(req: NextRequest) {
       }
     } catch (emailErr) {
       console.warn('Post-payment email notice:', emailErr);
+    }
+
+    // Asynchronously dispatch automated WhatsApp voucher via Baileys if connected
+    try {
+      if (fullDetails && fullDetails.guest) {
+        whatsAppService.sendBookingConfirmation(
+          fullDetails.booking,
+          fullDetails.guest,
+          fullDetails.roomType
+        ).catch(waErr => console.warn('[Baileys] Post-payment WhatsApp dispatch notice:', waErr));
+      }
+    } catch (waErr) {
+      console.warn('[Baileys] Post-payment WhatsApp dispatch exception:', waErr);
     }
 
     const res = NextResponse.json({

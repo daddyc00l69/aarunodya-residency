@@ -22,7 +22,8 @@ import {
   LogOut,
   ChevronRight,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  MessageSquare
 } from 'lucide-react';
 import { AdminSession } from '@/lib/auth/session';
 import { SignOutButton } from './SignOutButton';
@@ -239,6 +240,18 @@ export function AdminMobileBottomNav({ session }: AdminMobileBottomNavProps) {
                   <div className="flex items-center space-x-3">
                     <CalendarDays className="w-4 h-4 text-[#86868b]" />
                     <span>Visual Room Calendar</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#86868b]" />
+                </Link>
+
+                <Link
+                  href="/admin/whatsapp"
+                  onClick={() => setIsMoreOpen(false)}
+                  className="flex items-center justify-between p-3 rounded-xl hover:bg-white text-xs font-medium text-[#1d1d1f] transition-colors"
+                >
+                  <div className="flex items-center space-x-3">
+                    <MessageSquare className="w-4 h-4 text-[#25D366]" />
+                    <span>WhatsApp Automation</span>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[#86868b]" />
                 </Link>

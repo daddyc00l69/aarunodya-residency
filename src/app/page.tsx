@@ -72,8 +72,8 @@ export default async function HomePage() {
         {/* Hero Image Container */}
         <div className="max-w-5xl mx-auto mt-8 sm:mt-10 rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-black/[0.06] relative h-[260px] sm:h-[480px]">
           <img
-            src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80"
-            alt="Aarunodya Residency Bhakt Niwas Rooms"
+            src="/images/rooms/deluxe-ac/deluxe-ac-room-king-bed-balcony.png"
+            alt="Aarunodya Residency Bhakt Niwas Deluxe AC Room"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -264,6 +264,109 @@ export default async function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* REAL PROPERTY GALLERY (PHOTO PROOF) */}
+      <section className="py-20 bg-white border-t border-black/[0.06]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
+            <p className="text-xs font-semibold text-[#86868b] uppercase tracking-wider">
+              Premises &amp; Facilities
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f]">
+              Modern, Clean &amp; Devotional.
+            </h2>
+            <p className="text-sm text-[#86868b]">
+              Take a visual tour of our newly built lodge, elevator access, clean washrooms, and spacious corridors.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="rounded-3xl overflow-hidden border border-black/[0.06] bg-[#f5f5f7] flex flex-col shadow-sm">
+              <div className="h-60 overflow-hidden">
+                <img
+                  src="/images/property/aarunodya-building-facade-exterior.png"
+                  alt="Aarunodya Residency Exterior Facade"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1">
+                <h4 className="font-semibold text-sm text-[#1d1d1f]">Building Facade &amp; Entrance</h4>
+                <p className="text-xs text-[#86868b]">Conveniently located at 1563 Ghongade Galli, Nath Chowk.</p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden border border-black/[0.06] bg-[#f5f5f7] flex flex-col shadow-sm">
+              <div className="h-60 overflow-hidden">
+                <img
+                  src="/images/property/amenity-elevator-lift-interior-logo.png"
+                  alt="Benchmark Elevator with Arunodya Logo"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1">
+                <h4 className="font-semibold text-sm text-[#1d1d1f]">Modern High-Speed Elevator</h4>
+                <p className="text-xs text-[#86868b]">Serving Ground, 1st, 2nd, and 3rd floors for senior devotees.</p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden border border-black/[0.06] bg-[#f5f5f7] flex flex-col shadow-sm">
+              <div className="h-60 overflow-hidden">
+                <img
+                  src="/images/rooms/hall-402/hall-402-bhakt-niwas-group-hall.png"
+                  alt="Room 402 Large Group Hall"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1">
+                <h4 className="font-semibold text-sm text-[#1d1d1f]">3rd Floor Bhakt Niwas Hall</h4>
+                <p className="text-xs text-[#86868b]">Accommodates 15 to 20 devotees for family bhajans &amp; yatra groups.</p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden border border-black/[0.06] bg-[#f5f5f7] flex flex-col shadow-sm">
+              <div className="h-60 overflow-hidden">
+                <img
+                  src="/images/rooms/deluxe-ac/bathroom-attached-western-shower.png"
+                  alt="Clean Attached Bathroom with Western Toilet"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1">
+                <h4 className="font-semibold text-sm text-[#1d1d1f]">Attached Western Bathrooms</h4>
+                <p className="text-xs text-[#86868b]">Equipped with 24/7 hot water shower, health faucet, and clean tiles.</p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden border border-black/[0.06] bg-[#f5f5f7] flex flex-col shadow-sm">
+              <div className="h-60 overflow-hidden">
+                <img
+                  src="/images/property/corridor-first-floor-ac-units.png"
+                  alt="Well-Ventilated Corridors"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1">
+                <h4 className="font-semibold text-sm text-[#1d1d1f]">Spacious, Airy Corridors</h4>
+                <p className="text-xs text-[#86868b]">Wide corridors with natural breeze and premium wooden-style flooring.</p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden border border-black/[0.06] bg-[#f5f5f7] flex flex-col shadow-sm">
+              <div className="h-60 overflow-hidden">
+                <img
+                  src="/images/views/view-terrace-balcony-panoramic.png"
+                  alt="Open Terrace and Balcony View"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1">
+                <h4 className="font-semibold text-sm text-[#1d1d1f]">Open Terrace Town Views</h4>
+                <p className="text-xs text-[#86868b]">Stainless steel &amp; glass railings overlooking Pandharpur holy town.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -67,6 +67,29 @@ export function DarshanGuide() {
           ))}
         </div>
 
+        {/* Mandir View Card from Hotel */}
+        <div className="relative rounded-3xl overflow-hidden border border-black/[0.08] shadow-sm">
+          <div className="relative h-64 sm:h-80 md:h-96 w-full">
+            <img
+              src="/images/views/view-pandharpur-mandir-night-illuminated.png"
+              alt="Shri Vitthal Rukmini Mandir Night View from Aarunodya Residency"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
+              <span className="inline-block bg-[#0071e3] text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                Direct View From Aarunodya Residency
+              </span>
+              <h3 className="text-xl sm:text-2xl font-semibold">
+                Night Darshan of Shri Vitthal-Rukmini Mandir
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-200 max-w-xl leading-relaxed">
+                Experience the divine illumination of the holy temple shikhara directly from our building terrace and upper floor windows at Nath Chowk.
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* Local Tips Banner */}
         <div className="p-6 rounded-3xl bg-[#f5f5f7] border border-black/[0.06] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#1d1d1f]">
           <div className="space-y-1">

@@ -4,6 +4,7 @@ import { getCurrentAdminSession } from '@/lib/auth/session';
 import { getDb } from '@/lib/db';
 import { calculateNights } from '@/lib/utils/dates';
 import { calculatePricing } from '@/lib/utils/currency';
+import { whatsAppService } from '@/lib/services/whatsapp-baileys';
 
 const WalkInSchema = z.object({
   roomTypeId: z.string().min(1, 'Room type is required'),
@@ -153,6 +154,15 @@ export async function POST(req: NextRequest) {
     }
 
     await (db as any).persist();
+
+    // Asynchronously dispatch automated WhatsApp confirmation voucher via Baileys if connected
+    try {
+      whatsAppService.sendBookingConfirmation(newBooking, newGuest, rt).catch(err => {
+        console.warn('[Baileys] Walk-in WhatsApp voucher notice:', err?.message);
+      });
+    } catch (waErr) {
+      console.warn('[Baileys] Walk-in WhatsApp dispatch exception:', waErr);
+    }
 
     return NextResponse.json({
       success: true,

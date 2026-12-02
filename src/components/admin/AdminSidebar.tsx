@@ -16,6 +16,7 @@ import {
   Users,
   Tag,
   MailCheck,
+  MessageSquare,
   FolderDown,
   Menu,
   X
@@ -47,6 +48,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
       title: 'Guests & Marketing',
       items: [
         { label: 'Guest Database & IDs', href: '/admin/customers', icon: Users },
+        { label: 'WhatsApp Automation', href: '/admin/whatsapp', icon: MessageSquare },
         { label: 'Coupon Management', href: '/admin/coupons', icon: Tag },
         { label: 'Post-Checkout Offers', href: '/admin/marketing/post-checkout', icon: MailCheck },
       ]

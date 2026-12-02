@@ -73,13 +73,25 @@ export const INITIAL_ROOM_TYPES: RoomType[] = [
     features: ['220 sq. ft.', 'Split AC', 'King Bed', 'Attached Geyser'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Deluxe AC Room at Aarunodya Residency',
+        url: '/images/rooms/deluxe-ac/deluxe-ac-room-king-bed-balcony.png',
+        alt: 'Deluxe AC Room King Bed with Balcony Access',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Deluxe AC Room Bedding'
+        url: '/images/rooms/deluxe-ac/deluxe-ac-room-interior-door-view.png',
+        alt: 'Deluxe AC Room Interior with Split AC & Teak Wood Doors'
+      },
+      {
+        url: '/images/rooms/deluxe-ac/corridor-room-202-deluxe-entrance.png',
+        alt: 'Room 202 Deluxe AC Corridor & Entrance Balcony'
+      },
+      {
+        url: '/images/rooms/deluxe-ac/bathroom-attached-western-shower.png',
+        alt: 'Deluxe AC Attached Bathroom with Western Toilet & Hot Shower'
+      },
+      {
+        url: '/images/rooms/deluxe-ac/view-mandir-shikhara-daytime-window.png',
+        alt: 'Window View of Shri Vitthal Mandir Shikhara'
       }
     ],
     isActive: true
@@ -109,13 +121,17 @@ export const INITIAL_ROOM_TYPES: RoomType[] = [
     features: ['190 sq. ft.', 'Natural Ventilation', 'Clean Linens', 'Affordable'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Comfort Non-AC Room Bedroom',
+        url: '/images/rooms/comfort-non-ac/comfort-room-twin-double-beds.png',
+        alt: 'Comfort Non-AC Room with Comfortable Bed and High Speed Ceiling Fan',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Comfort Room Interior'
+        url: '/images/rooms/comfort-non-ac/deluxe-ac-room-interior-door-view.png',
+        alt: 'Comfort Non-AC Room Clean Interior'
+      },
+      {
+        url: '/images/rooms/comfort-non-ac/bathroom-attached-western-shower.png',
+        alt: 'Attached Bathroom with Western Toilet & 24/7 Hot Water'
       }
     ],
     isActive: true
@@ -145,9 +161,29 @@ export const INITIAL_ROOM_TYPES: RoomType[] = [
     features: ['360 sq. ft.', '2 Double Beds', 'Family Room', 'Split AC'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Family Suite with Two Large Beds',
+        url: '/images/rooms/family-suite/family-suite-multi-bed-overview.png',
+        alt: 'Family 4-Bed AC Suite Multi-Bed Overview for Devotee Families',
         isPrimary: true
+      },
+      {
+        url: '/images/rooms/family-suite/family-suite-3bed-spacious-view.png',
+        alt: 'Spacious 3-Bed Layout with Powerful Split AC'
+      },
+      {
+        url: '/images/rooms/family-suite/family-suite-botanical-art-beds.png',
+        alt: 'Family Suite Premium Bedding and Botanical Decor'
+      },
+      {
+        url: '/images/rooms/family-suite/family-suite-cove-lighting-ac.png',
+        alt: 'False Ceiling Cove Lighting and Cooling in Family Suite'
+      },
+      {
+        url: '/images/rooms/family-suite/family-suite-entrance-bathroom-door.png',
+        alt: 'Family Suite Entrance and Attached Bathroom Door'
+      },
+      {
+        url: '/images/rooms/family-suite/bathroom-attached-western-shower.png',
+        alt: 'Spacious Attached Bathroom with Western Commode & Hot Shower'
       }
     ],
     isActive: true
@@ -178,9 +214,17 @@ export const INITIAL_ROOM_TYPES: RoomType[] = [
     features: ['850 sq. ft.', 'Private 3rd Floor Hall', 'Up to 20 Devotees', 'Multiple Baths'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Spacious Group Hall at Aarunodya Residency',
+        url: '/images/rooms/hall-402/hall-402-bhakt-niwas-group-hall.png',
+        alt: 'Spacious 3rd Floor Bhakt Niwas Group Hall (Room 402) for 15-20 Devotees',
         isPrimary: true
+      },
+      {
+        url: '/images/rooms/hall-402/view-terrace-balcony-panoramic.png',
+        alt: 'Direct Terrace Access with Panoramic Pandharpur Town View'
+      },
+      {
+        url: '/images/rooms/hall-402/bathroom-attached-western-shower.png',
+        alt: 'Multiple Attached Washrooms & Baths for Hall Devotees'
       }
     ],
     isActive: true
