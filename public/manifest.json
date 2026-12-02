@@ -1,10 +1,10 @@
 {
-  "name": "Aarunodya Residency • Staff PMS",
-  "short_name": "Aarunodya PMS",
-  "description": "Mobile Front Desk, Walk-in Cash Booking & Operations for Aarunodya Residency Bhakt Niwas, Pandharpur",
-  "start_url": "/admin",
+  "name": "Aarunodya Residency Bhakt Niwas",
+  "short_name": "Aarunodya",
+  "description": "Aarunodya Residency Bhakt Niwas, Nath Chowk, Pandharpur — Deluxe A/C, Non-A/C rooms, and Group Hall near Shri Vitthal-Rukmini Mandir.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f5f7",
+  "background_color": "#ffffff",
   "theme_color": "#1d1d1f",
   "orientation": "portrait-primary",
   "icons": [
@@ -21,6 +21,5 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["business", "productivity", "travel"]
+  "categories": ["hospitality", "travel"]
 }
-

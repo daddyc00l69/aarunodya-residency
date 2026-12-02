@@ -1,51 +1,46 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Search, ChevronRight } from 'lucide-react';
-import { getOffsetDateString } from '@/lib/utils/dates';
+import { MessageCircle } from 'lucide-react';
+import { getOffsetDateString, formatDisplayDate } from '@/lib/utils/dates';
+import { buildWhatsAppBookingUrl } from '@/data/property';
 
 interface AvailabilityBarProps {
-  initialCheckIn?: string;
-  initialCheckOut?: string;
-  initialAdults?: number;
   compact?: boolean;
 }
 
-export function AvailabilityBar({
-  initialCheckIn,
-  initialCheckOut,
-  initialAdults = 2,
-  compact = false
-}: AvailabilityBarProps) {
-  const router = useRouter();
+export function AvailabilityBar({ compact = false }: AvailabilityBarProps) {
+  const [checkIn, setCheckIn] = useState(getOffsetDateString(0));
+  const [checkOut, setCheckOut] = useState(getOffsetDateString(1));
+  const [guestLabel, setGuestLabel] = useState('2 Devotees (Deluxe / Non-AC Room)');
 
-  const [checkIn, setCheckIn] = useState(initialCheckIn || getOffsetDateString(0));
-  const [checkOut, setCheckOut] = useState(initialCheckOut || getOffsetDateString(2));
-  const [adults, setAdults] = useState(initialAdults);
-  const [isSearching, setIsSearching] = useState(false);
-
-  const handleSearch = (e: React.FormEvent) => {
+  const handleWhatsAppBooking = (e: React.FormEvent) => {
     e.preventDefault();
     if (checkIn >= checkOut) {
       alert('Check-out date must be after check-in date.');
       return;
     }
 
-    setIsSearching(true);
-    router.push(`/rooms?checkIn=${encodeURIComponent(checkIn)}&checkOut=${encodeURIComponent(checkOut)}&adults=${adults}`);
+    const msg =
+      `🙏 Namaskar Appasaheb ji, I would like to book a room at *Aarunodya Residency Bhakt Niwas, Pandharpur*.\n\n` +
+      `• *Check-In:* ${formatDisplayDate(checkIn)} (12:00 PM)\n` +
+      `• *Check-Out:* ${formatDisplayDate(checkOut)} (11:00 AM)\n` +
+      `• *Guests / Room:* ${guestLabel}\n\n` +
+      `Please confirm availability and booking details.`;
+
+    window.open(buildWhatsAppBookingUrl(msg), '_blank', 'noopener,noreferrer');
   };
 
   return (
     <form
-      onSubmit={handleSearch}
+      onSubmit={handleWhatsAppBooking}
       className={`w-full bg-white/95 backdrop-blur-xl border border-black/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-3xl p-3 sm:p-2 text-[#1d1d1f] ${
         compact ? 'max-w-3xl' : 'max-w-4xl'
       } mx-auto transition-all`}
     >
       <div className="grid grid-cols-2 sm:flex sm:flex-row items-center divide-y-0 sm:divide-x divide-black/[0.06] gap-2 sm:gap-0">
         {/* Check In */}
-        <div className="col-span-1 sm:flex-1 px-3 sm:px-4 py-2 sm:py-1 bg-[#f5f5f7] sm:bg-transparent rounded-2xl sm:rounded-none">
+        <div className="col-span-1 sm:flex-1 px-3 sm:px-4 py-2 sm:py-1 bg-[#f5f5f7] sm:bg-transparent rounded-2xl sm:rounded-none text-left">
           <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#86868b] mb-0.5">
             Check-In
           </label>
@@ -67,7 +62,7 @@ export function AvailabilityBar({
         </div>
 
         {/* Check Out */}
-        <div className="col-span-1 sm:flex-1 px-3 sm:px-4 py-2 sm:py-1 bg-[#f5f5f7] sm:bg-transparent rounded-2xl sm:rounded-none">
+        <div className="col-span-1 sm:flex-1 px-3 sm:px-4 py-2 sm:py-1 bg-[#f5f5f7] sm:bg-transparent rounded-2xl sm:rounded-none text-left">
           <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#86868b] mb-0.5">
             Check-Out
           </label>
@@ -82,21 +77,20 @@ export function AvailabilityBar({
         </div>
 
         {/* Guests */}
-        <div className="col-span-2 sm:col-span-1 sm:w-44 px-3 sm:px-4 py-2 sm:py-1 bg-[#f5f5f7] sm:bg-transparent rounded-2xl sm:rounded-none">
+        <div className="col-span-2 sm:col-span-1 sm:w-52 px-3 sm:px-4 py-2 sm:py-1 bg-[#f5f5f7] sm:bg-transparent rounded-2xl sm:rounded-none text-left">
           <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#86868b] mb-0.5">
-            Devotees / Guests
+            Devotees / Stay Type
           </label>
           <select
-            value={adults}
-            onChange={(e) => setAdults(parseInt(e.target.value, 10))}
+            value={guestLabel}
+            onChange={(e) => setGuestLabel(e.target.value)}
             className="w-full bg-transparent text-xs sm:text-sm font-medium text-[#1d1d1f] focus:outline-none cursor-pointer"
           >
-            <option value={1}>1 Devotee</option>
-            <option value={2}>2 Devotees (Couple)</option>
-            <option value={3}>3 Devotees</option>
-            <option value={4}>4 Devotees (Family Suite)</option>
-            <option value={5}>5 Devotees</option>
-            <option value={10}>10–20 Devotees (Hall 402)</option>
+            <option value="1 Devotee">1 Devotee</option>
+            <option value="2 Devotees (Deluxe / Non-AC Room)">2 Devotees (Couple / Room)</option>
+            <option value="3 Devotees (Deluxe / Non-AC + Extra Bed)">3 Devotees</option>
+            <option value="4–6 Devotees (Family A/C Suite)">4–6 Devotees (Family Suite)</option>
+            <option value="10–20 Devotees (3rd Floor Hall 402)">10–20 Devotees (Hall 402)</option>
           </select>
         </div>
 
@@ -104,11 +98,10 @@ export function AvailabilityBar({
         <div className="col-span-2 sm:col-span-1 sm:w-auto p-1 sm:p-1.5">
           <button
             type="submit"
-            disabled={isSearching}
-            className="w-full sm:w-auto h-12 sm:h-11 px-6 bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-full text-xs font-medium tracking-tight flex items-center justify-center space-x-1.5 transition-all shadow-sm hover:shadow-[0_4px_12px_rgba(0,113,227,0.3)] active:scale-[0.98] disabled:opacity-60"
+            className="w-full sm:w-auto h-12 sm:h-11 px-6 bg-[#25D366] hover:bg-[#1fb857] text-white rounded-full text-xs font-semibold tracking-tight flex items-center justify-center space-x-2 transition-all shadow-sm hover:shadow-[0_4px_12px_rgba(37,211,102,0.3)] active:scale-[0.98]"
           >
-            <span>{isSearching ? 'Checking…' : 'Check Real-Time Rates'}</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <MessageCircle className="w-4 h-4 fill-white/15" />
+            <span>Book on WhatsApp</span>
           </button>
         </div>
       </div>

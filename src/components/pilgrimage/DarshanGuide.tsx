@@ -1,5 +1,6 @@
 import React from 'react';
-import { Clock, MapPin, Sparkles, Navigation, HeartHandshake } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
+import { buildWhatsAppBookingUrl } from '@/data/property';
 
 export function DarshanGuide() {
   const schedule = [
@@ -19,7 +20,7 @@ export function DarshanGuide() {
   ];
 
   return (
-    <section className="py-20 bg-white border-t border-black/[0.06]">
+    <section id="darshan" className="py-20 bg-white border-t border-black/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <p className="text-xs font-semibold text-[#86868b] uppercase tracking-wider">
@@ -99,10 +100,13 @@ export function DarshanGuide() {
             </p>
           </div>
           <a
-            href="tel:8530000820"
-            className="shrink-0 bg-[#0071e3] hover:bg-[#0077ed] text-white px-5 py-2.5 rounded-full text-xs font-medium transition-all"
+            href={buildWhatsAppBookingUrl('🙏 Namaskar Appasaheb ji, I am planning my Pandharpur Darshan visit and want to inquire about room availability.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 bg-[#25D366] hover:bg-[#1fb857] text-white px-5 py-2.5 rounded-full text-xs font-semibold transition-all inline-flex items-center space-x-1.5 shadow-sm active:scale-95"
           >
-            Inquire Darshan Passes
+            <MessageCircle className="w-4 h-4" />
+            <span>Inquire on WhatsApp</span>
           </a>
         </div>
       </div>

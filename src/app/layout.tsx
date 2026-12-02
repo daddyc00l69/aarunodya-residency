@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Aarunodya PMS"
+    title: "Aarunodya Residency"
   },
   icons: {
     icon: "/icons/icon-192.svg",

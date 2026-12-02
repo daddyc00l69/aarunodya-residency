@@ -1,50 +1,48 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Home, Bed, Sparkles, Search, PhoneCall } from 'lucide-react';
+import { Home, Bed, Sparkles, MessageCircle, PhoneCall } from 'lucide-react';
+import { buildWhatsAppBookingUrl } from '@/data/property';
 
 export function MobileTabBar() {
-  const pathname = usePathname();
-
-  // Hide on admin routes to let staff PMS have full screen real estate
-  if (pathname.startsWith('/admin')) {
-    return null;
-  }
+  const whatsappUrl = buildWhatsAppBookingUrl();
 
   const tabs = [
     {
       name: 'Home',
-      href: '/',
+      href: '#top',
       icon: Home,
-      isActive: pathname === '/'
+      isExternal: false,
+      accent: 'text-[#0071e3]',
     },
     {
       name: 'Rooms',
-      href: '/rooms',
+      href: '#suites',
       icon: Bed,
-      isActive: pathname.startsWith('/rooms')
+      isExternal: false,
+      accent: 'text-[#86868b]',
     },
     {
       name: 'Darshan',
-      href: '/darshan',
+      href: '#darshan',
       icon: Sparkles,
-      isActive: pathname === '/darshan'
+      isExternal: false,
+      accent: 'text-[#86868b]',
     },
     {
-      name: 'Lookup',
-      href: '/booking/lookup',
-      icon: Search,
-      isActive: pathname.startsWith('/booking/lookup')
+      name: 'WhatsApp',
+      href: whatsappUrl,
+      icon: MessageCircle,
+      isExternal: true,
+      accent: 'text-[#25D366]',
     },
     {
-      name: 'Host Call',
+      name: 'Call Host',
       href: 'tel:8530000820',
       icon: PhoneCall,
-      isActive: false,
-      isExternal: true
-    }
+      isExternal: true,
+      accent: 'text-emerald-600',
+    },
   ];
 
   return (
@@ -55,19 +53,21 @@ export function MobileTabBar() {
       <div className="max-w-md mx-auto px-3 grid grid-cols-5 items-center">
         {tabs.map((tab) => {
           const Icon = tab.icon;
-          const active = tab.isActive;
 
           if (tab.isExternal) {
+            const isWa = tab.name === 'WhatsApp';
             return (
               <a
                 key={tab.name}
                 href={tab.href}
+                target={isWa ? '_blank' : undefined}
+                rel={isWa ? 'noopener noreferrer' : undefined}
                 className="flex flex-col items-center justify-center py-1 text-center transition-all active:scale-95 group"
               >
                 <div className="w-8 h-8 rounded-full flex items-center justify-center text-[#1d1d1f] group-active:bg-stone-100 transition-colors">
-                  <Icon className="w-5 h-5 text-emerald-600" />
+                  <Icon className={`w-5 h-5 ${tab.accent}`} />
                 </div>
-                <span className="text-[10px] font-medium tracking-tight text-[#86868b] mt-0.5">
+                <span className={`text-[10px] font-medium tracking-tight mt-0.5 ${isWa ? 'text-emerald-700 font-semibold' : 'text-[#86868b]'}`}>
                   {tab.name}
                 </span>
               </a>
@@ -75,30 +75,21 @@ export function MobileTabBar() {
           }
 
           return (
-            <Link
+            <a
               key={tab.name}
               href={tab.href}
               className="flex flex-col items-center justify-center py-1 text-center transition-all active:scale-95"
             >
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                  active ? 'bg-blue-50 text-[#0071e3]' : 'text-[#86868b] hover:text-[#1d1d1f]'
-                }`}
-              >
-                <Icon className={`w-5 h-5 ${active ? 'text-[#0071e3]' : 'text-[#86868b]'}`} />
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-[#86868b] hover:text-[#1d1d1f] transition-colors">
+                <Icon className={`w-5 h-5 ${tab.accent}`} />
               </div>
-              <span
-                className={`text-[10px] tracking-tight mt-0.5 transition-colors ${
-                  active ? 'text-[#0071e3] font-semibold' : 'text-[#86868b] font-medium'
-                }`}
-              >
+              <span className="text-[10px] tracking-tight mt-0.5 text-[#86868b] font-medium">
                 {tab.name}
               </span>
-            </Link>
+            </a>
           );
         })}
       </div>
     </nav>
   );
 }
-

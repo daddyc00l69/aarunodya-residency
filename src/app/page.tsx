@@ -1,35 +1,24 @@
 import React from 'react';
-import Link from 'next/link';
-import { 
-  ChevronRight, 
-  Phone, 
-  MapPin, 
-  CheckCircle2, 
-  Wind, 
-  Waves, 
-  Users, 
-  Sparkles, 
-  Building2 
-} from 'lucide-react';
+import { Phone, MessageCircle, MapPin } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { AvailabilityBar } from '@/components/booking/AvailabilityBar';
+import { RoomShowcaseGrid } from '@/components/rooms/RoomShowcaseGrid';
 import { DarshanGuide } from '@/components/pilgrimage/DarshanGuide';
 import { DevoteeReviews } from '@/components/common/DevoteeReviews';
-import { getDb } from '@/lib/db';
-import { formatPaise } from '@/lib/utils/currency';
+import { buildWhatsAppBookingUrl, PROPERTY_INFO } from '@/data/property';
 
-export default async function HomePage() {
-  const db = getDb();
-  const roomTypes = await db.getRoomTypes();
-  const property = await db.getProperty();
+export default function HomePage() {
+  const heroWhatsAppUrl = buildWhatsAppBookingUrl(
+    '🙏 Namaskar Appasaheb ji, I would like to inquire and book a room at Aarunodya Residency Bhakt Niwas, Pandharpur.'
+  );
 
   return (
-    <div className="min-h-screen bg-white text-[#1d1d1f] flex flex-col font-sans selection:bg-[#0071e3] selection:text-white">
+    <div id="top" className="min-h-screen bg-white text-[#1d1d1f] flex flex-col font-sans selection:bg-[#0071e3] selection:text-white">
       <Navbar />
 
       {/* HERO SECTION - APPLE CLEAN */}
-      <section className="relative pt-24 sm:pt-40 pb-12 sm:pb-16 px-4 sm:px-6 text-center overflow-hidden">
+      <section className="relative pt-24 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-xs font-semibold text-[#1d1d1f]">
             <span>🙏 जय हरी विठ्ठल</span>
@@ -45,13 +34,15 @@ export default async function HomePage() {
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-sm">
-            <Link
-              href="/rooms"
-              className="inline-flex items-center space-x-1.5 bg-[#0071e3] hover:bg-[#0077ed] text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-sm active:scale-95"
+            <a
+              href={heroWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 bg-[#25D366] hover:bg-[#1fb857] text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-sm active:scale-95"
             >
-              <span>Book Your Room</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
+              <MessageCircle className="w-4 h-4" />
+              <span>Book on WhatsApp</span>
+            </a>
             <a
               href="tel:8530000820"
               className="inline-flex items-center space-x-2 text-[#1d1d1f] bg-[#f5f5f7] hover:bg-stone-200 px-5 py-2.5 rounded-full font-medium transition-colors active:scale-95"
@@ -88,7 +79,7 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Floating Minimal Search Bar */}
+        {/* Floating Quick WhatsApp Booking Bar */}
         <div className="relative -mt-8 max-w-4xl mx-auto z-20 px-2">
           <AvailabilityBar />
         </div>
@@ -170,7 +161,7 @@ export default async function HomePage() {
               </div>
               <h3 className="text-xl font-semibold text-[#1d1d1f]">Room 401 &amp; Hall 402</h3>
               <p className="text-xs text-[#86868b] leading-relaxed">
-                Room 401 plus Room 402: 1 massive group hall for up to 15-20 devotees with multiple baths.
+                Room 401 plus Room 402: 1 massive group hall for up to 15–20 devotees with multiple baths.
               </p>
               <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] text-[#1d1d1f]">
                 <span className="bg-[#f5f5f7] px-2 py-0.5 rounded-md font-mono">401 Suite</span>
@@ -181,95 +172,27 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ROOM CATEGORIES & RATES */}
+      {/* ROOM CATEGORIES & RATES (WITH PHOTO MODAL + WHATSAPP BOOKING) */}
       <section id="suites" className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
             <p className="text-xs font-semibold text-[#86868b] uppercase tracking-wider">
-              Accommodations
+              Accommodations &amp; Tariff
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f]">
               Comfortable devotee stays.
             </h2>
             <p className="text-base text-[#86868b]">
-              Every room features clean western attached bathrooms, 24-hour hot water, and lift service.
+              Every room features clean western attached bathrooms, 24-hour hot water, and lift service. Tap any room to view all photos or book instantly on WhatsApp.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {roomTypes.map((room) => (
-              <div
-                key={room.id}
-                className="group bg-[#f5f5f7] rounded-3xl overflow-hidden border border-black/[0.04] hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] transition-all flex flex-col justify-between"
-              >
-                <div className="relative h-72 sm:h-80 overflow-hidden">
-                  <img
-                    src={room.images[0]?.url}
-                    alt={room.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-medium text-[#1d1d1f] shadow-sm">
-                    {room.features[0] || `${room.roomSizeSqFt} sq. ft.`}
-                  </div>
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-medium text-[#1d1d1f] shadow-sm">
-                    Up to {room.maxOccupancy} Devotees
-                  </div>
-                </div>
-
-                <div className="p-7 sm:p-9 flex-1 flex flex-col justify-between space-y-6">
-                  <div className="space-y-2">
-                    <div className="flex items-baseline justify-between">
-                      <h3 className="text-2xl font-semibold text-[#1d1d1f] tracking-tight">
-                        {room.name}
-                      </h3>
-                      <div className="text-right">
-                        <span className="text-xl font-semibold text-[#1d1d1f] block">
-                          {formatPaise(room.basePricePaise)}
-                        </span>
-                        <span className="text-[11px] text-[#86868b]">/ night</span>
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#86868b] leading-relaxed">
-                      {room.shortDescription}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-2">
-                      {room.amenities.slice(0, 4).map((amenity, idx) => (
-                        <span
-                          key={idx}
-                          className="bg-white text-[#1d1d1f] text-[11px] px-2.5 py-1 rounded-full border border-black/[0.06]"
-                        >
-                          {amenity}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between">
-                    <Link
-                      href={`/rooms/${room.slug}`}
-                      className="text-xs text-[#0071e3] hover:underline font-medium flex items-center space-x-1"
-                    >
-                      <span>View details</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-
-                    <Link
-                      href={`/checkout?roomType=${room.slug}`}
-                      className="bg-[#0071e3] hover:bg-[#0077ed] text-white px-5 py-2 rounded-full text-xs font-medium tracking-tight transition-all active:scale-[0.98]"
-                    >
-                      Reserve Now
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <RoomShowcaseGrid />
         </div>
       </section>
 
       {/* REAL PROPERTY GALLERY (PHOTO PROOF) */}
-      <section className="py-20 bg-white border-t border-black/[0.06]">
+      <section id="gallery" className="py-20 bg-white border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
             <p className="text-xs font-semibold text-[#86868b] uppercase tracking-wider">
@@ -388,7 +311,11 @@ export default async function HomePage() {
               { title: '24/7 Hot Water', desc: 'Solar & instant geyser water in all rooms' },
               { title: 'Elevator / Lift', desc: 'Easy access to 1st, 2nd, and 3rd floors' },
               { title: 'Drinking Water Bottles', desc: 'Complimentary sealed water bottles provided' },
-              { title: 'Near Temple', desc: '5-minute walking distance to Vitthal Mandir' }
+              { title: 'Near Temple', desc: '5-minute walking distance to Vitthal Mandir' },
+              { title: 'Free High-Speed Wi-Fi', desc: 'Reliable Wi-Fi coverage on every floor' },
+              { title: 'Check-In / Out', desc: '12:00 PM Check-In • 11:00 AM Check-Out' },
+              { title: '24/7 Reception & CCTV', desc: 'Safe & peaceful stay for families & seniors' },
+              { title: 'Parking Assistance', desc: 'Safe parking guidance near Nath Chowk' },
             ].map((f, i) => (
               <div key={i} className="bg-white p-6 rounded-3xl border border-black/[0.06] space-y-1">
                 <span className="block font-semibold text-sm text-[#1d1d1f]">{f.title}</span>
@@ -406,16 +333,25 @@ export default async function HomePage() {
       <DevoteeReviews />
 
       {/* CONTACT & LOCATION CARD */}
-      <section className="py-20 bg-white border-t border-black/[0.06]">
+      <section id="contact" className="py-20 bg-white border-t border-black/[0.06]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-6">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f]">
             Direct Bookings &amp; Inquiries
           </h2>
           <p className="text-sm text-[#86868b] leading-relaxed">
-            For group bookings, dindi mandals, or direct room confirmation, call host <strong>Appasaheb Malve</strong> directly.
+            For instant room booking, group bookings, dindi mandals, or tariffs, message or call host <strong>{PROPERTY_INFO.hostName}</strong> directly.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href={heroWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#25D366] hover:bg-[#1fb857] text-white px-6 py-3 rounded-full text-xs font-semibold tracking-tight flex items-center space-x-2 transition-all active:scale-95 shadow-sm"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Book Now on WhatsApp</span>
+            </a>
             <a
               href="tel:8530000820"
               className="bg-[#1d1d1f] hover:bg-[#333336] text-white px-5 py-3 rounded-full text-xs font-medium tracking-tight flex items-center space-x-2 transition-all active:scale-95 shadow-sm"
@@ -439,9 +375,20 @@ export default async function HomePage() {
             </a>
           </div>
 
-          <p className="text-xs text-[#86868b] pt-4">
-            📍 1563 Ghongade Galli, Nath Chowk, Pandharpur, Maharashtra - 413304
-          </p>
+          <div className="pt-2 flex flex-col items-center space-y-2">
+            <p className="text-xs text-[#86868b]">
+              📍 {PROPERTY_INFO.address}
+            </p>
+            <a
+              href={PROPERTY_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-1.5 text-xs font-medium text-[#0071e3] hover:underline"
+            >
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Open Location in Google Maps</span>
+            </a>
+          </div>
         </div>
       </section>
 

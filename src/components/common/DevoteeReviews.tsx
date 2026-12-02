@@ -28,7 +28,7 @@ export function DevoteeReviews() {
       date: 'Family Pilgrimage',
       rating: 5,
       review:
-        'Very clean and modern room, much better than traditional lodges in Pandharpur. The online Razorpay booking was smooth and the instant WhatsApp confirmation voucher made check-in effortless.'
+        'Very clean and modern room, much better than traditional lodges in Pandharpur. Booking directly with Appasaheb ji on WhatsApp was quick, clear, and made check-in effortless.'
     },
     {
       name: 'Rameshwar Patil',
@@ -42,7 +42,7 @@ export function DevoteeReviews() {
   ];
 
   return (
-    <section className="py-20 bg-white border-t border-black/[0.06]">
+    <section id="reviews" className="py-20 bg-white border-t border-black/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">

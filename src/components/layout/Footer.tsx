@@ -1,6 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import { Phone, MapPin } from 'lucide-react';
+import { buildWhatsAppBookingUrl } from '@/data/property';
 
 export function Footer() {
   return (
@@ -9,7 +8,7 @@ export function Footer() {
         {/* Footnote / Shrine Info */}
         <div className="pb-6 border-b border-black/[0.08] space-y-2 text-[11px] leading-relaxed">
           <p>
-            Shri Vitthal-Rukmini Darshan Pilgrims Stay • Aarunodya Residency Bhakt Niwas provides 18 dedicated units including Ground Floor (101-104), 1st Floor (201-206), 2nd Floor (301-306), and 3rd Floor (401 room + 402 large group hall).
+            Shri Vitthal-Rukmini Darshan Pilgrims Stay • Aarunodya Residency Bhakt Niwas provides 18 dedicated units including Ground Floor (101–104), 1st Floor (201–206), 2nd Floor (301–306), and 3rd Floor (401 room + 402 large group hall).
           </p>
           <p>
             Conveniently located at Nath Chowk, Pandharpur. Free 24-hour hot water, split A/C, packaged drinking water bottles, and elevator lift access.
@@ -22,24 +21,24 @@ export function Footer() {
             <h4 className="text-[12px] font-semibold text-[#1d1d1f] mb-3">Room Categories</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/rooms" className="hover:text-[#1d1d1f] transition-colors">
+                <a href="#suites" className="hover:text-[#1d1d1f] transition-colors">
                   Deluxe A/C Rooms (₹1,800)
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/rooms" className="hover:text-[#1d1d1f] transition-colors">
+                <a href="#suites" className="hover:text-[#1d1d1f] transition-colors">
                   Comfort Non-A/C Rooms (₹1,200)
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/rooms" className="hover:text-[#1d1d1f] transition-colors">
+                <a href="#suites" className="hover:text-[#1d1d1f] transition-colors">
                   Family 4-Bed A/C Suite (₹2,800)
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/rooms" className="hover:text-[#1d1d1f] transition-colors">
+                <a href="#suites" className="hover:text-[#1d1d1f] transition-colors">
                   3rd Floor Group Hall #402 (₹5,500)
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -55,17 +54,17 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[12px] font-semibold text-[#1d1d1f] mb-3">Devotee Services</h4>
+            <h4 className="text-[12px] font-semibold text-[#1d1d1f] mb-3">Devotee Information</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/darshan" className="hover:text-[#1d1d1f] transition-colors">
+                <a href="#darshan" className="hover:text-[#1d1d1f] transition-colors">
                   Mandir Aarti &amp; Darshan Guide
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/booking/lookup" className="hover:text-[#1d1d1f] transition-colors">
-                  Find &amp; Print Booking Voucher
-                </Link>
+                <a href="#gallery" className="hover:text-[#1d1d1f] transition-colors">
+                  Building &amp; Room Photos
+                </a>
               </li>
               <li>
                 <span className="text-[#1d1d1f]">Check-in: 12:00 PM</span>
@@ -74,9 +73,14 @@ export function Footer() {
                 <span className="text-[#1d1d1f]">Check-out: 11:00 AM</span>
               </li>
               <li>
-                <Link href="/admin/login" className="hover:text-[#0071e3] transition-colors">
-                  Staff PMS Portal &gt;
-                </Link>
+                <a
+                  href={buildWhatsAppBookingUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 font-medium hover:underline"
+                >
+                  Book via WhatsApp &gt;
+                </a>
               </li>
             </ul>
           </div>
@@ -104,7 +108,7 @@ export function Footer() {
           </p>
           <div className="flex items-center space-x-6">
             <span>Lord Vitthal Devotee Stay</span>
-            <span>Razorpay Verified</span>
+            <span>Direct WhatsApp Booking</span>
           </div>
         </div>
       </div>
