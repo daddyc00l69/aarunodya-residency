@@ -6,11 +6,13 @@ import { AvailabilityBar } from '@/components/booking/AvailabilityBar';
 import { RoomShowcaseGrid } from '@/components/rooms/RoomShowcaseGrid';
 import { DarshanGuide } from '@/components/pilgrimage/DarshanGuide';
 import { DevoteeReviews } from '@/components/common/DevoteeReviews';
-import { buildWhatsAppBookingUrl, PROPERTY_INFO } from '@/data/property';
+import { buildWhatsAppBookingUrl, PROPERTY_INFO, ROOM_CATEGORIES } from '@/data/property';
 import { getReviewsAndStats } from '@/lib/reviews-db';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+const BASE_URL = 'https://aarunodya-residency.devtushar.uk';
 
 export default async function HomePage() {
   const heroWhatsAppUrl = buildWhatsAppBookingUrl(
@@ -30,8 +32,95 @@ export default async function HomePage() {
     };
   }
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'LodgingBusiness',
+    name: PROPERTY_INFO.fullName,
+    alternateName: 'Aarunodya Residency Pandharpur',
+    description:
+      'Bhakt Niwas in Pandharpur located at Nath Chowk, 5 minutes walk to Shri Vitthal-Rukmini Mandir. Offering Deluxe A/C rooms, Comfort Non-A/C rooms, Family 4-Bed A/C Suites, and 3rd Floor Group Hall #402 with elevator lift and 24/7 hot water.',
+    url: BASE_URL,
+    telephone: '+91-8530000820',
+    priceRange: '₹1,200 - ₹5,500',
+    checkinTime: '12:00',
+    checkoutTime: '11:00',
+    numberOfRooms: 18,
+    image: [
+      `${BASE_URL}/images/rooms/deluxe-ac/deluxe-ac-room-king-bed-balcony.png`,
+      `${BASE_URL}/images/property/aarunodya-building-facade-exterior.png`,
+      `${BASE_URL}/images/rooms/family-suite/family-suite-multi-bed-overview.png`,
+      `${BASE_URL}/images/rooms/hall-402/hall-402-bhakt-niwas-group-hall.png`,
+    ],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1563 Ghongade Galli, Nath Chowk',
+      addressLocality: 'Pandharpur',
+      addressRegion: 'Maharashtra',
+      postalCode: '413304',
+      addressCountry: 'IN',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 17.6792,
+      longitude: 75.3315,
+    },
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: '24/7 Hot Water', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Elevator / Lift', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Split Air Conditioning', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Free Wi-Fi', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Attached Western Bathroom', value: true },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Room & Hall Tariffs',
+      itemListElement: ROOM_CATEGORIES.map((room) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'HotelRoom',
+          name: room.name,
+          description: room.shortDescription,
+        },
+        priceCurrency: 'INR',
+        price: room.priceDisplay.replace(/[^\d]/g, ''),
+      })),
+    },
+    ...(initialReviewsData.totalCount > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: initialReviewsData.averageRating.toFixed(1),
+            reviewCount: initialReviewsData.totalCount,
+            bestRating: '5',
+            worstRating: '1',
+          },
+          review: initialReviewsData.reviews.slice(0, 6).map((rev) => ({
+            '@type': 'Review',
+            author: {
+              '@type': 'Person',
+              name: rev.name,
+            },
+            datePublished: rev.createdAt.split('T')[0],
+            reviewBody: rev.review,
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: String(rev.rating),
+              bestRating: '5',
+              worstRating: '1',
+            },
+          })),
+        }
+      : {}),
+  };
+
   return (
     <div id="top" className="min-h-screen bg-white text-[#1d1d1f] flex flex-col font-sans selection:bg-[#0071e3] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <Navbar />
 
       {/* HERO SECTION - APPLE CLEAN */}
