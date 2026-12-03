@@ -103,6 +103,9 @@ export const metadata: Metadata = {
     icon: "/icons/icon-192.svg",
     apple: "/icons/icon-192.svg",
   },
+  verification: {
+    google: "FHiqyK8GH25nnYzvv6uMI697n8qxBJwH6OATvw-i3SM",
+  },
   other: {
     "geo.region": "IN-MH",
     "geo.placename": "Pandharpur, Maharashtra",
