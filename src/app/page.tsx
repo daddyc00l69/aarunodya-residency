@@ -7,11 +7,28 @@ import { RoomShowcaseGrid } from '@/components/rooms/RoomShowcaseGrid';
 import { DarshanGuide } from '@/components/pilgrimage/DarshanGuide';
 import { DevoteeReviews } from '@/components/common/DevoteeReviews';
 import { buildWhatsAppBookingUrl, PROPERTY_INFO } from '@/data/property';
+import { getReviewsAndStats } from '@/lib/reviews-db';
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+export default async function HomePage() {
   const heroWhatsAppUrl = buildWhatsAppBookingUrl(
     '🙏 Namaskar Appasaheb ji, I would like to inquire and book a room at Aarunodya Residency Bhakt Niwas, Pandharpur.'
   );
+
+  let initialReviewsData;
+  try {
+    initialReviewsData = await getReviewsAndStats();
+  } catch (err) {
+    console.error('Failed to load initial reviews from DB:', err);
+    initialReviewsData = {
+      averageRating: 5.0,
+      totalCount: 0,
+      ratingBreakdown: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      reviews: [],
+    };
+  }
 
   return (
     <div id="top" className="min-h-screen bg-white text-[#1d1d1f] flex flex-col font-sans selection:bg-[#0071e3] selection:text-white">
@@ -330,7 +347,7 @@ export default function HomePage() {
       <DarshanGuide />
 
       {/* DEVOTEE REVIEWS & TESTIMONIALS */}
-      <DevoteeReviews />
+      <DevoteeReviews initialData={initialReviewsData} />
 
       {/* CONTACT & LOCATION CARD */}
       <section id="contact" className="py-20 bg-white border-t border-black/[0.06]">
